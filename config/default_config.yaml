@@ -1,0 +1,26 @@
+# Example Configuration for Academic Document Chunking
+
+# Chunking configuration
+chunking:
+  chunk_size: 512 # Target chunk size in tokens
+  min_chunk_size: 100 # Minimum allowed chunk size
+  max_chunk_size: 1024 # Maximum allowed chunk size
+  overlap_size: 50 # Token overlap between chunks
+  preserve_headings: true # Preserve heading context
+  preserve_tables: true # Handle tables specially
+  include_heading_path: true # Include heading hierarchy in metadata
+  include_page_numbers: true # Include page numbers in metadata
+
+# Parser configuration
+parser:
+  ocr_enabled: false # Enable OCR for scanned PDFs
+  layout_detection: true # Detect document layout
+  extract_tables: true # Extract table content
+  extract_images: false # Extract image descriptions
+  format_specific:
+    pdf:
+      strategy: unstructured # PDF parsing strategy (unstructured, docling, pymupdf)
+    docx:
+      include_comments: false # Include document comments
+    pptx:
+      include_notes: true # Include speaker notes
